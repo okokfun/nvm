@@ -21,7 +21,7 @@ extern uint8_t main_state;
 extern calibration_var calibration_act;
 extern char lcd_str[50];
 
-void main_state_acal (void)	{
+void main_state_acal (void) {
 	static uint8_t acal_state=0,acal_state_next,throwaway_count,average_count;
 	float gain_1,gain_10, gain_100,gain_amp,volt_07,volt_70M,volt_9M;
 	static float volt_acc;
