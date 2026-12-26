@@ -21,23 +21,18 @@ extern uint8_t main_state;
 extern calibration_var calibration_act;
 extern char lcd_str[50];
 
-void main_state_acal (void)
-	{
+void main_state_acal (void)	{
 	static uint8_t acal_state=0,acal_state_next,throwaway_count,average_count;
 	float gain_1,gain_10, gain_100,gain_amp,volt_07,volt_70M,volt_9M;
 	static float volt_acc;
 	static uint64_t ndp_acc;
 	float ftemp1,ftemp2;
-	if (acal_state==99)
-		{
-		if (f_vol_newval)
-			{
+	if (acal_state==99) {
+		if (f_vol_newval) {
 			f_vol_newval=0;
 			if (throwaway_count>0) throwaway_count--;
-			else
-				{
-				if (average_count>0)
-					{
+			else {
+				if (average_count>0) {
 					average_count--;
 					volt_acc = volt_acc + voltage;
 					}
@@ -46,18 +41,13 @@ void main_state_acal (void)
 				}
 			}
 		}
-	if (acal_state==98)
-		{
-		if (f_vol_newval)
-			{
+	if (acal_state==98) {
+		if (f_vol_newval) {
 			f_vol_newval=0;
 			if (throwaway_count>0) throwaway_count--;
-			else
-				{
-				if (average_count>0)
-					{
-					if (nd>0)
-						{
+			else {
+				if (average_count>0) {
+					if (nd>0) {
 						ndp_acc = ndp_acc + nd;
 						average_count--;
 						}
@@ -67,8 +57,7 @@ void main_state_acal (void)
 				}
 			}
 		}
-	if (acal_state==0)
-		{
+	if (acal_state==0) {
 		f_disp_update = 1;
 		adc_cfg.az = 0;
 		adc_cfg.fen = 0;
@@ -83,8 +72,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		ndp_acc = 0;
 		}
-	if (acal_state==1)
-		{
+	if (acal_state==1) {
 		f_disp_update = 1;
 		adc_ratio = ndp_acc / ACAL_CYC_AVERAGE;
 		calibration_act.adc_scale = adc_ratio;
@@ -100,8 +88,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==2)
-		{
+	if (acal_state==2) {
 		f_disp_update = 1;
 		acal_res_10V_zero = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_R7V;
@@ -112,8 +99,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==3)
-		{
+	if (acal_state==3) {
 		f_disp_update = 1;
 		acal_res_10V_7V = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_R07V;
@@ -124,8 +110,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==4)
-		{
+	if (acal_state==4) {
 		f_disp_update = 1;
 		acal_res_10V_07V = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_GND;
@@ -137,8 +122,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==5)
-		{
+	if (acal_state==5) {
 		f_disp_update = 1;
 		acal_res_1V_zero = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_R07V;
@@ -149,8 +133,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==6)
-		{
+	if (acal_state==6) {
 		f_disp_update = 1;
 		acal_res_1V_07V = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_R70M;
@@ -161,8 +144,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==7)
-		{
+	if (acal_state==7) {
 		f_disp_update = 1;
 		acal_res_1V_70M = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_GND;
@@ -174,8 +156,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==8)
-		{
+	if (acal_state==8) {
 		f_disp_update = 1;
 		acal_res_100M_zero = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_R70M;
@@ -186,8 +167,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==9)
-		{
+	if (acal_state==9) {
 		f_disp_update = 1;
 		acal_res_100M_70M = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_R9M;
@@ -199,8 +179,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==10)
-		{
+	if (acal_state==10) {
 		f_disp_update = 1;
 		acal_res_100M_9M = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.mux = ADC_MUX_AMP;
@@ -212,8 +191,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==11)
-		{
+	if (acal_state==11) {
 		f_disp_update = 1;
 		acal_res_10M_9M = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.re3 = 0;
@@ -227,8 +205,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==12)
-		{
+	if (acal_state==12) {
 		f_disp_update = 1;
 		acal_res_off_low = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_cfg.dac_w = 0x200;
@@ -239,8 +216,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==13)
-		{
+	if (acal_state==13) {
 		f_disp_update = 1;
 		acal_res_off_high = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_update_stat= 1;
@@ -258,8 +234,7 @@ void main_state_acal (void)
 		adc_cfg.dac_w = dac_volt_zero;
 		}
 
-	if (acal_state==14)
-		{
+	if (acal_state==14) {
 		f_disp_update = 1;
 		acal_res_10M_zero = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_update_stat= 1;
@@ -270,8 +245,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==15)
-		{
+	if (acal_state==15) {
 		f_disp_update = 1;
 		acal_res_1M_zero = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_update_stat= 1;
@@ -282,8 +256,7 @@ void main_state_acal (void)
 		average_count = ACAL_CYC_AVERAGE;
 		volt_acc = 0.0;
 		}
-	if (acal_state==16)
-		{
+	if (acal_state==16) {
 		f_disp_update = 1;
 		acal_res_100U_zero = volt_acc / ((float)(ACAL_CYC_AVERAGE));
 		adc_update_stat= 1;
@@ -302,8 +275,7 @@ volatile float acal_res_100M_zero,acal_res_100M_70M,acal_res_100M_9M;
 volatile float acal_res_10M_zero,acal_res_10M_9M;
 volatile float acal_res_off_low,acal_res_off_high;
  */
-	if (acal_state==90)
-		{
+	if (acal_state==90) {
 		/*
 		sprintf(tx_str,"A %f %f %f\n",acal_res_10V_zero,acal_res_10V_7V,acal_res_10V_07V);
 		uart3_send_str(tx_str);
@@ -364,15 +336,12 @@ volatile float acal_res_off_low,acal_res_off_high;
 //		f_uzero_enabled = 0;
 //		voltage_uzero = 0.0;
 		}
-	if (acal_state==91)
-		{
+	if (acal_state==91) {
 		acal_state = 0;
 		main_state=ST_MAIN_NORMAL;
 		}
-	if (f_disp_update)
-		{
+	if (f_disp_update) {
 		memset(lcd_str,' ',sizeof(lcd_str));
 		sprintf(lcd_str,"ACAL %d/%d",acal_state_next-1,ACAL_STEPS);
 		}
-
 	}
