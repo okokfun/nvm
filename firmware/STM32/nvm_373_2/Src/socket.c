@@ -102,11 +102,9 @@ uint8_t  sock_pack_info[_WIZCHIP_SOCK_NUM_] = {0,};
 
 
 
-int8_t socket(uint8_t sn, uint8_t protocol, uint16_t port, uint8_t flag)
-{
+int8_t socket(uint8_t sn, uint8_t protocol, uint16_t port, uint8_t flag) {
 	CHECK_SOCKNUM();
-	switch(protocol)
-	{
+	switch(protocol) {
       case Sn_MR_TCP :
          {
             //M20150601 : Fixed the warning - taddr will never be NULL
@@ -137,10 +135,8 @@ int8_t socket(uint8_t sn, uint8_t protocol, uint16_t port, uint8_t flag)
    if(flag & 0x10) return SOCKERR_SOCKFLAG;
 #endif
 	   
-	if(flag != 0)
-	{
-   	switch(protocol)
-   	{
+	if(flag != 0) {
+   	switch(protocol) {
    	   case Sn_MR_TCP:
    		  //M20150601 :  For SF_TCP_ALIGN & W5300
           #if _WIZCHIP_ == 5300
@@ -151,13 +147,11 @@ int8_t socket(uint8_t sn, uint8_t protocol, uint16_t port, uint8_t flag)
 
    	      break;
    	   case Sn_MR_UDP:
-   	      if(flag & SF_IGMP_VER2)
-   	      {
+   	      if(flag & SF_IGMP_VER2) {
    	         if((flag & SF_MULTI_ENABLE)==0) return SOCKERR_SOCKFLAG;
    	      }
    	      #if _WIZCHIP_ == 5500
-      	      if(flag & SF_UNI_BLOCK)
-      	      {
+      	      if(flag & SF_UNI_BLOCK) {
       	         if((flag & SF_MULTI_ENABLE) == 0) return SOCKERR_SOCKFLAG;
       	      }
    	      #endif
@@ -173,8 +167,7 @@ int8_t socket(uint8_t sn, uint8_t protocol, uint16_t port, uint8_t flag)
     #else
 	   setSn_MR(sn, (protocol | (flag & 0xF0)));
     #endif
-	if(!port)
-	{
+	if(!port) {
 	   port = sock_any_port++;
 	   if(sock_any_port == 0xFFF0) sock_any_port = SOCK_ANY_PORT_NUM;
 	}
@@ -195,15 +188,13 @@ int8_t socket(uint8_t sn, uint8_t protocol, uint16_t port, uint8_t flag)
    return (int8_t)sn;
 }	   
 
-int8_t close(uint8_t sn)
-{
+int8_t close(uint8_t sn) {
 	CHECK_SOCKNUM();
 //A20160426 : Applied the erratum 1 of W5300
 #if   (_WIZCHIP_ == 5300)
    //M20160503 : Wrong socket parameter. s -> sn
    //if( ((getSn_MR(s)& 0x0F) == Sn_MR_TCP) && (getSn_TX_FSR(s) != getSn_TxMAX(s)) )
-   if( ((getSn_MR(sn)& 0x0F) == Sn_MR_TCP) && (getSn_TX_FSR(sn) != getSn_TxMAX(sn)) )
-   {
+   if( ((getSn_MR(sn)& 0x0F) == Sn_MR_TCP) && (getSn_TX_FSR(sn) != getSn_TxMAX(sn))) {
       uint8_t destip[4] = {0, 0, 0, 1};
       // TODO
       // You can wait for completing to sending data;
@@ -238,15 +229,13 @@ int8_t close(uint8_t sn)
 	return SOCK_OK;
 }
 
-int8_t listen(uint8_t sn)
-{
+int8_t listen(uint8_t sn) {
 	CHECK_SOCKNUM();
-   CHECK_SOCKMODE(Sn_MR_TCP);
+ CHECK_SOCKMODE(Sn_MR_TCP);
 	CHECK_SOCKINIT();
 	setSn_CR(sn,Sn_CR_LISTEN);
 	while(getSn_CR(sn));
-   while(getSn_SR(sn) != SOCK_LISTEN)
-   {
+   while(getSn_SR(sn) != SOCK_LISTEN) {
          close(sn);
          return SOCKERR_SOCKCLOSED;
    }
@@ -254,14 +243,12 @@ int8_t listen(uint8_t sn)
 }
 
 
-int8_t connect(uint8_t sn, uint8_t * addr, uint16_t port)
-{
+int8_t connect(uint8_t sn, uint8_t * addr, uint16_t port) {
    CHECK_SOCKNUM();
    CHECK_SOCKMODE(Sn_MR_TCP);
    CHECK_SOCKINIT();
    //M20140501 : For avoiding fatal error on memory align mismatched
-   //if( *((uint32_t*)addr) == 0xFFFFFFFF || *((uint32_t*)addr) == 0) return SOCKERR_IPINVALID;
-   {
+   //if( *((uint32_t*)addr) == 0xFFFFFFFF || *((uint32_t*)addr) == 0) return SOCKERR_IPINVALID; {
       uint32_t taddr;
       taddr = ((uint32_t)addr[0] & 0x000000FF);
       taddr = (taddr << 8) + ((uint32_t)addr[1] & 0x000000FF);
